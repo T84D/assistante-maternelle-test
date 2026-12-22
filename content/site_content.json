@@ -6,7 +6,7 @@
   "robots": "index,follow",
   "keywords": "assistante maternelle Pernes-les-Fontaines, garde d'enfants 84210, assistante maternelle agréée PMI, accueil enfants Vaucluse, RPE, activités petite enfance, sorties enfants, zéro écran",
   "schema_context": "https://schema.org",
-  "disponibilites_horaires": "8h00 à 18h00",
+  "disponibilites_horaires": "7h00 à 19h00",
   "activites": [
     {
       "titre": "Ateliers avec le RPE",
@@ -18,7 +18,12 @@
     },
     {
       "titre": "Activités à la maison",
-      "details": []
+      "details": [
+        "◦ Dessins à la craie grasse",
+        "◦ Peinture",
+        "◦ Pâte à modeler",
+        "◦ Puzzle en bois"
+      ]
     },
     {
       "titre": "Sorties",
