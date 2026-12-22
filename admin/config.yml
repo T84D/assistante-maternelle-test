@@ -1,6 +1,6 @@
 backend:
-  name: github
-  repo: BnjAgri/assistante-maternelle-pernes
+  name: turbo-github
+  turbo_site_id: 17b5c44a-2472-4cc0-820d-619109231ce6
   branch: main
 
 media_folder: "images"
