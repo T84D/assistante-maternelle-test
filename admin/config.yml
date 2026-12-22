@@ -35,3 +35,42 @@ collections:
                 label: Badges
                 widget: list
                 field: { name: badge, label: Badge, widget: string }
+
+  - name: questions-reponses
+    label: Questions et réponses
+    files:
+      - name: rubriques
+        label: Questions des rubriques
+        file: "content/questions_reponses.json"
+        fields:
+          - name: items
+            label: Questions et réponses
+            label_singular: Question
+            widget: list
+            required: false
+            default: []
+            summary: "{{fields.rubrique}} : {{fields.question}}"
+            fields:
+              - name: rubrique
+                label: Rubrique
+                widget: select
+                options:
+                  - { label: Présentation personnelle, value: presentation-personnelle }
+                  - { label: "Cadre d'accueil", value: cadre-accueil }
+                  - { label: "Logement et espace d'accueil", value: logement-espace-accueil }
+                  - { label: "Projet d'accueil", value: projet-accueil }
+                  - { label: Relation avec les parents, value: relation-parents }
+                  - { label: Cadre administratif et contractuel, value: cadre-administratif-contractuel }
+                  - { label: "Santé et bien-être de l'enfant", value: sante-bien-etre-enfant }
+                  - { label: Valeurs éducatives, value: valeurs-educatives }
+                  - { label: Questions pratiques, value: questions-pratiques }
+                  - { label: Infos pratiques et contact, value: infos-pratiques-contact }
+              - { name: question, label: Question, widget: string }
+              - { name: reponse, label: Réponse, widget: markdown }
+              - { name: image, label: Image, widget: image, required: false }
+              - name: ordre
+                label: Ordre
+                widget: number
+                value_type: int
+                required: false
+                hint: Les questions sans ordre apparaissent après les autres.
