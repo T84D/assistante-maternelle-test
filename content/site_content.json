@@ -1,0 +1,22 @@
+{
+  "title": "Assistante maternelle agréée à Pernes-les-Fontaines (84210) | Muriel",
+  "description": "Assistante maternelle agréée (PMI) à Pernes-les-Fontaines (84210) : accueil bienveillant, sécurisé et stimulant, activités RPE, sorties, zéro écran. Contact.",
+  "keywords": "assistante maternelle Pernes-les-Fontaines, garde d'enfants 84210, assistante maternelle agréée PMI, accueil enfants Vaucluse, RPE, activités petite enfance, sorties enfants, zéro écran",
+  "robots": "index,follow",
+  "schema_context": "https://schema.org",
+  "schema_name": "Muriel – Assistante maternelle agréée",
+  "schema_type": "ChildCare",
+  "area_served": "Pernes-les-Fontaines, 84210, FR",
+  "description_short": "Accueil bienveillant, sécurisé et stimulant. Activités RPE, sorties, zéro écran.",
+  "telephone": "+33617507095",
+  "email": "leslie.mr@hotmail.fr",
+  "presentation": {
+    "title": "Bonjour, je suis Muriel",
+    "subtitle": "Assistante maternelle agréée (PMI), 20 ans d'expérience",
+    "badges": [
+      "Brevet premiers secours",
+      "Rythmes respectés",
+      "Communication bienveillante"
+    ]
+  }
+}

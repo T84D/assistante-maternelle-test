@@ -1,0 +1,37 @@
+backend:
+  name: github
+  repo: BnjAgri/assistante-maternelle-pernes
+  branch: main
+
+media_folder: "images"
+public_folder: "images"
+
+collections:
+  - name: site-content
+    label: Site Content
+    files:
+      - name: index
+        label: index
+        file: "content/site_content.json"
+        fields:
+          - { name: title, widget: string }
+          - { name: description, widget: string }
+          - { name: keywords, widget: string }
+          - { name: robots, widget: string }
+          - { name: schema_context, widget: string }
+          - { name: schema_name, widget: string }
+          - { name: schema_type, widget: string }
+          - { name: area_served, widget: string }
+          - { name: description_short, widget: string }
+          - { name: telephone, widget: string }
+          - { name: email, widget: string }
+          - name: presentation
+            label: Présentation
+            widget: object
+            fields:
+              - { name: title, label: Titre, widget: string }
+              - { name: subtitle, label: Sous-titre, widget: string }
+              - name: badges
+                label: Badges
+                widget: list
+                field: { name: badge, label: Badge, widget: string }
