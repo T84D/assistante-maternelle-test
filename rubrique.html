@@ -76,7 +76,7 @@
     } else {
       message.textContent = 'Chargement des questions…';
 
-      fetch('content/questions_reponses.json')
+      fetch('content/rubriques/' + rubrique + '.json')
         .then(response => {
           if (!response.ok) throw new Error('HTTP ' + response.status);
           return response.json();
@@ -87,12 +87,11 @@
           }
           const items = data.items == null ? [] : data.items;
           if (!Array.isArray(items)) throw new Error('Liste des questions invalide');
-          if (items.some(item => !item || typeof item !== 'object' ||
-              Array.isArray(item) || !rubriques.has(item.rubrique))) {
-            throw new Error('Rubrique de question invalide');
+          if (items.some(item => !item || typeof item !== 'object' || Array.isArray(item))) {
+            throw new Error('Question invalide');
           }
 
-          const questions = items.filter(item => item.rubrique === rubrique);
+          const questions = items;
           if (questions.length === 0) {
             message.textContent = 'Contenu à venir';
             return;

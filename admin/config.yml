@@ -39,32 +39,18 @@ collections:
   - name: questions-reponses
     label: Questions et réponses
     files:
-      - name: rubriques
-        label: Questions des rubriques
-        file: "content/questions_reponses.json"
-        fields:
+      - name: presentation-personnelle
+        label: "01 - Présentation personnelle"
+        file: "content/rubriques/presentation-personnelle.json"
+        fields: &questions-fields
           - name: items
             label: Questions et réponses
             label_singular: Question
             widget: list
             required: false
             default: []
-            summary: "{{fields.rubrique}} : {{fields.question}}"
+            summary: "{{fields.question}}"
             fields:
-              - name: rubrique
-                label: Rubrique
-                widget: select
-                options:
-                  - { label: Présentation personnelle, value: presentation-personnelle }
-                  - { label: "Cadre d'accueil", value: cadre-accueil }
-                  - { label: "Logement et espace d'accueil", value: logement-espace-accueil }
-                  - { label: "Projet d'accueil", value: projet-accueil }
-                  - { label: Relation avec les parents, value: relation-parents }
-                  - { label: Cadre administratif et contractuel, value: cadre-administratif-contractuel }
-                  - { label: "Santé et bien-être de l'enfant", value: sante-bien-etre-enfant }
-                  - { label: Valeurs éducatives, value: valeurs-educatives }
-                  - { label: Questions pratiques, value: questions-pratiques }
-                  - { label: Infos pratiques et contact, value: infos-pratiques-contact }
               - { name: question, label: Question, widget: string }
               - { name: reponse, label: Réponse, widget: markdown }
               - { name: image, label: Image, widget: image, required: false }
@@ -74,3 +60,39 @@ collections:
                 value_type: int
                 required: false
                 hint: Les questions sans ordre apparaissent après les autres.
+      - name: cadre-accueil
+        label: "02 - Cadre d'accueil"
+        file: "content/rubriques/cadre-accueil.json"
+        fields: *questions-fields
+      - name: logement-espace-accueil
+        label: "03 - Logement et espace d'accueil"
+        file: "content/rubriques/logement-espace-accueil.json"
+        fields: *questions-fields
+      - name: projet-accueil
+        label: "04 - Projet d'accueil"
+        file: "content/rubriques/projet-accueil.json"
+        fields: *questions-fields
+      - name: relation-parents
+        label: "05 - Relation avec les parents"
+        file: "content/rubriques/relation-parents.json"
+        fields: *questions-fields
+      - name: cadre-administratif-contractuel
+        label: "06 - Cadre administratif et contractuel"
+        file: "content/rubriques/cadre-administratif-contractuel.json"
+        fields: *questions-fields
+      - name: sante-bien-etre-enfant
+        label: "07 - Santé et bien-être de l'enfant"
+        file: "content/rubriques/sante-bien-etre-enfant.json"
+        fields: *questions-fields
+      - name: valeurs-educatives
+        label: "08 - Valeurs éducatives"
+        file: "content/rubriques/valeurs-educatives.json"
+        fields: *questions-fields
+      - name: questions-pratiques
+        label: "09 - Questions pratiques"
+        file: "content/rubriques/questions-pratiques.json"
+        fields: *questions-fields
+      - name: infos-pratiques-contact
+        label: "10 - Infos pratiques et contact"
+        file: "content/rubriques/infos-pratiques-contact.json"
+        fields: *questions-fields
