@@ -8,33 +8,34 @@ public_folder: "images"
 
 collections:
   - name: site-content
-    label: Site Content
+    label: Page d'accueil
+    editor: { preview: false }
     files:
       - name: index
-        label: index
+        label: Page d'accueil
         file: "content/site_content.json"
         fields:
-          - { name: title, widget: string }
-          - { name: description, widget: string }
-          - { name: keywords, widget: string }
-          - { name: robots, widget: string }
-          - { name: schema_context, widget: string }
-          - { name: schema_name, widget: string }
-          - { name: schema_type, widget: string }
-          - { name: area_served, widget: string }
-          - { name: description_short, widget: string }
-          - { name: telephone, widget: string }
-          - { name: email, widget: string }
+          - { name: telephone, label: Téléphone, widget: string }
+          - { name: email, label: Adresse e-mail, widget: string }
           - name: presentation
             label: Présentation
             widget: object
             fields:
-              - { name: title, label: Titre, widget: string }
-              - { name: subtitle, label: Sous-titre, widget: string }
+              - { name: title, label: Titre de présentation, widget: string }
+              - { name: subtitle, label: Expérience et présentation, widget: string }
               - name: badges
-                label: Badges
+                label: Points clés
                 widget: list
-                field: { name: badge, label: Badge, widget: string }
+                field: { name: badge, label: Point clé, widget: string }
+          - { name: title, widget: hidden }
+          - { name: description, widget: hidden }
+          - { name: keywords, widget: hidden }
+          - { name: robots, widget: hidden }
+          - { name: schema_context, widget: hidden }
+          - { name: schema_name, widget: hidden }
+          - { name: schema_type, widget: hidden }
+          - { name: area_served, widget: hidden }
+          - { name: description_short, widget: hidden }
 
   - name: questions-reponses
     label: Questions et réponses
