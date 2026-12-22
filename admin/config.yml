@@ -15,6 +15,21 @@ collections:
         label: Page d'accueil
         file: "content/site_content.json"
         fields:
+          - { name: disponibilites_temps_plein, label: "Disponibilités (nombre de places et date)", widget: string }
+          - { name: disponibilites_horaires, label: "Horaires d'accueil", widget: string }
+          - name: activites
+            label: Activités proposées
+            widget: list
+            required: false
+            summary: "{{fields.titre}}"
+            fields:
+              - { name: titre, label: Titre de la catégorie, widget: string }
+              - name: details
+                label: Détails / exemples (facultatif)
+                widget: list
+                required: false
+                default: []
+                field: { name: item, label: Activité, widget: string }
           - { name: telephone, label: Téléphone, widget: string }
           - { name: email, label: Adresse e-mail, widget: string }
           - name: presentation
@@ -26,6 +41,7 @@ collections:
               - name: badges
                 label: Points clés
                 widget: list
+                summary: "{{fields.badge}}"
                 field: { name: badge, label: Point clé, widget: string }
           - { name: title, widget: hidden }
           - { name: description, widget: hidden }

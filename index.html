@@ -81,7 +81,7 @@
             <h3 class="h5 mb-3">Activités proposées</h3>
             <div class="row g-4">
               <div class="col-md-6">
-                <ul class="list-group list-group-flush">
+                <ul class="list-group list-group-flush" id="activites-liste">
                   <li class="list-group-item px-0">
                     <div class="fw-semibold">Ateliers avec le RPE</div>
                     <ul class="mb-2 mt-2 ps-3 text-body-secondary small">
@@ -124,8 +124,8 @@
           <div class="card-body">
             <h3 class="h5 mb-3">Disponibilités &amp; places</h3>
             <ul class="availability mb-3">
-              <li><strong>Temps plein</strong> — 3 places disponibles dès septembre 2026</li>
-              <li><strong>Horaires</strong> — 8h00 à 18h00</li>
+              <li><strong>Temps plein</strong> — <span id="disponibilites-temps-plein">3 places disponibles dès septembre 2026</span></li>
+              <li><strong>Horaires</strong> — <span id="disponibilites-horaires">8h00 à 18h00</span></li>
             </ul>
             <button type="button" class="btn btn-outline-primary w-100" data-bs-toggle="modal" data-bs-target="#contactModal">
               <strong>Contactez-moi</strong>
@@ -301,6 +301,49 @@
             if (typeof data[key] === 'string') schema[field] = data[key];
           });
           schemaElement.textContent = JSON.stringify(schema, null, 2);
+
+          [
+            ['disponibilites_temps_plein', 'disponibilites-temps-plein'],
+            ['disponibilites_horaires', 'disponibilites-horaires']
+          ].forEach(([key, id]) => {
+            if (typeof data[key] === 'string') {
+              document.getElementById(id).textContent = data[key];
+            } else {
+              console.warn('Champ de disponibilités absent ou invalide :', key);
+            }
+          });
+
+          if (Array.isArray(data.activites) && data.activites.every(activite =>
+              activite && typeof activite === 'object' && !Array.isArray(activite) &&
+              typeof activite.titre === 'string' && activite.titre.trim() &&
+              (activite.details == null || (Array.isArray(activite.details) &&
+                activite.details.every(detail => typeof detail === 'string' && detail.trim()))))) {
+            const elements = document.createDocumentFragment();
+            data.activites.forEach(activite => {
+              const item = document.createElement('li');
+              item.className = 'list-group-item px-0';
+              if (activite.details && activite.details.length) {
+                const titre = document.createElement('div');
+                titre.className = 'fw-semibold';
+                titre.textContent = activite.titre;
+                const details = document.createElement('ul');
+                details.className = 'mb-2 mt-2 ps-3 text-body-secondary small';
+                activite.details.forEach(detail => {
+                  const detailItem = document.createElement('li');
+                  detailItem.textContent = detail;
+                  details.append(detailItem);
+                });
+                item.append(titre, details);
+              } else {
+                item.classList.add('fw-semibold', 'mb-2');
+                item.textContent = activite.titre;
+              }
+              elements.append(item);
+            });
+            document.getElementById('activites-liste').replaceChildren(elements);
+          } else {
+            console.warn('Liste des activités absente ou invalide.');
+          }
 
           if (typeof data.email === 'string' && data.email) {
             document.querySelectorAll('.footer-contact-email').forEach(el => {
