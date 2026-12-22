@@ -74,7 +74,7 @@
     if (!titre) {
       message.textContent = 'Veuillez choisir une rubrique depuis le sommaire.';
     } else {
-      message.textContent = 'Chargement des questions…';
+      message.textContent = 'Chargement du contenu…';
 
       fetch('content/rubriques/' + rubrique + '.json')
         .then(response => {
@@ -83,77 +83,49 @@
         })
         .then(data => {
           if (!data || typeof data !== 'object' || Array.isArray(data)) {
-            throw new Error('Données des questions invalides');
+            throw new Error('Données de la rubrique invalides');
           }
-          const items = data.items == null ? [] : data.items;
-          if (!Array.isArray(items)) throw new Error('Liste des questions invalide');
-          if (items.some(item => !item || typeof item !== 'object' || Array.isArray(item))) {
-            throw new Error('Question invalide');
+          const texte = data.contenu == null ? '' : data.contenu;
+          const imageSource = data.image == null ? '' : data.image;
+          if (typeof texte !== 'string' || typeof imageSource !== 'string') {
+            throw new Error('Contenu ou image invalide');
           }
-
-          const questions = items;
-          if (questions.length === 0) {
+          if (!texte.trim() && !imageSource.trim()) {
             message.textContent = 'Contenu à venir';
             return;
           }
-          if (!window.marked || !window.DOMPurify) {
-            throw new Error('Bibliothèques de rendu indisponibles');
-          }
 
-          const ordre = item => {
-            if (item.ordre == null || item.ordre === '') return Infinity;
-            if (typeof item.ordre !== 'number' || !Number.isInteger(item.ordre)) {
-              throw new Error('Ordre de question invalide');
+          const elements = document.createDocumentFragment();
+          if (texte.trim()) {
+            if (!window.marked || !window.DOMPurify) {
+              throw new Error('Bibliothèques de rendu indisponibles');
             }
-            return item.ordre;
-          };
-          questions.forEach(item => {
-            if (typeof item.question !== 'string' || !item.question.trim() ||
-                typeof item.reponse !== 'string' || !item.reponse.trim() ||
-                (item.image != null && typeof item.image !== 'string')) {
-              throw new Error('Question ou réponse invalide');
-            }
-            ordre(item);
-          });
-          questions.sort((a, b) => ordre(a) - ordre(b));
-
-          const articles = document.createDocumentFragment();
-          questions.forEach((item, index) => {
-            const article = document.createElement('article');
-            if (index > 0) article.className = 'border-top mt-4 pt-4';
-
-            const question = document.createElement('h2');
-            question.className = 'h5 mb-3';
-            question.textContent = item.question;
-
-            const reponse = document.createElement('div');
-            reponse.innerHTML = DOMPurify.sanitize(marked.parse(item.reponse), {
+            const texteElement = document.createElement('div');
+            texteElement.innerHTML = DOMPurify.sanitize(marked.parse(texte), {
               USE_PROFILES: { html: true },
               FORBID_ATTR: ['style']
             });
-            reponse.querySelectorAll('img').forEach(image => image.classList.add('img-fluid'));
-
-            article.append(question, reponse);
-            if (item.image) {
-              const url = new URL(item.image, window.location.href);
-              if (!['http:', 'https:'].includes(url.protocol) &&
-                  !(window.location.protocol === 'file:' && url.protocol === 'file:')) {
-                throw new Error('Adresse d’image invalide');
-              }
-              const image = document.createElement('img');
-              image.src = url.href;
-              image.alt = 'Illustration : ' + item.question;
-              image.className = 'img-fluid rounded mt-3';
-              image.loading = 'lazy';
-              article.append(image);
+            texteElement.querySelectorAll('img').forEach(image => image.classList.add('img-fluid'));
+            elements.append(texteElement);
+          }
+          if (imageSource.trim()) {
+            const url = new URL(imageSource.trim(), window.location.href);
+            if (!['http:', 'https:'].includes(url.protocol) &&
+                !(window.location.protocol === 'file:' && url.protocol === 'file:')) {
+              throw new Error('Adresse d’image invalide');
             }
-            articles.append(article);
-          });
-          contenu.replaceChildren(articles);
+            const image = document.createElement('img');
+            image.src = url.href;
+            image.alt = 'Illustration : ' + titre;
+            image.className = 'img-fluid rounded' + (texte.trim() ? ' mt-3' : '');
+            image.loading = 'lazy';
+            elements.append(image);
+          }
+          contenu.replaceChildren(elements);
         })
         .catch(error => {
-          console.error('Chargement des questions impossible :', error);
-          message.textContent = 'Impossible de charger ou d’afficher les questions. Veuillez réessayer plus tard.';
+          console.error('Chargement de la rubrique impossible :', error);
+          message.textContent = 'Impossible de charger ou d’afficher la rubrique. Veuillez réessayer plus tard.';
         });
     }
   </script>

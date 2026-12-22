@@ -38,28 +38,14 @@ collections:
 
   - name: questions-reponses
     label: Questions et réponses
+    editor: { preview: false }
     files:
       - name: presentation-personnelle
         label: "01 - Présentation personnelle"
         file: "content/rubriques/presentation-personnelle.json"
         fields: &questions-fields
-          - name: items
-            label: Questions et réponses
-            label_singular: Question
-            widget: list
-            required: false
-            default: []
-            summary: "{{fields.question}}"
-            fields:
-              - { name: question, label: Question, widget: string }
-              - { name: reponse, label: Réponse, widget: markdown }
-              - { name: image, label: Image, widget: image, required: false }
-              - name: ordre
-                label: Ordre
-                widget: number
-                value_type: int
-                required: false
-                hint: Les questions sans ordre apparaissent après les autres.
+          - { name: contenu, label: "Contenu / Réponse", widget: markdown, required: false }
+          - { name: image, label: "Image (facultatif)", widget: image, required: false }
       - name: cadre-accueil
         label: "02 - Cadre d'accueil"
         file: "content/rubriques/cadre-accueil.json"
