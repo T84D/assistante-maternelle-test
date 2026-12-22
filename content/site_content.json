@@ -1,18 +1,38 @@
 {
-  "disponibilites_temps_plein": "3 places disponibles dès septembre 2026",
-  "disponibilites_horaires": "8h00 à 18h00",
-  "activites": [
-    { "titre": "Ateliers avec le RPE", "details": ["Musique", "Motricité", "Atelier sensoriel"] },
-    { "titre": "Activités à la maison", "details": [] },
-    { "titre": "Sorties", "details": ["Promenades nature", "Parc de jeux", "Médiathèque"] },
-    { "titre": "Zéro écran", "details": [] }
-  ],
   "telephone": "+33617507095",
+  "disponibilites_temps_plein": "3 places disponibles dès septembre 2027",
   "area_served": "Pernes-les-Fontaines, 84210, FR",
   "schema_name": "Muriel – Assistante maternelle agréée",
   "robots": "index,follow",
   "keywords": "assistante maternelle Pernes-les-Fontaines, garde d'enfants 84210, assistante maternelle agréée PMI, accueil enfants Vaucluse, RPE, activités petite enfance, sorties enfants, zéro écran",
   "schema_context": "https://schema.org",
+  "disponibilites_horaires": "8h00 à 18h00",
+  "activites": [
+    {
+      "titre": "Ateliers avec le RPE",
+      "details": [
+        "Musique",
+        "Motricité",
+        "Atelier sensoriel"
+      ]
+    },
+    {
+      "titre": "Activités à la maison",
+      "details": []
+    },
+    {
+      "titre": "Sorties",
+      "details": [
+        "Promenades nature",
+        "Parc de jeux",
+        "Médiathèque"
+      ]
+    },
+    {
+      "titre": "Zéro écran",
+      "details": []
+    }
+  ],
   "title": "Assistante maternelle agréée à Pernes-les-Fontaines (84210) | Muriel",
   "schema_type": "ChildCare",
   "description_short": "Accueil bienveillant, sécurisé et stimulant. Activités RPE, sorties, zéro écran.",
